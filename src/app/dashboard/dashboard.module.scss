@@ -1,0 +1,67 @@
+.dashboard {
+  animation: fadeIn 0.4s ease;
+}
+
+/* HEADER BLOCK */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+  background: #f3f3f3;
+  border-radius: 12px;
+  margin-left: 250px;
+}
+
+/* LEFT SIDE (avatar + text) */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Avatar ölçü */
+.left img {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid red;
+}
+
+/* Text block */
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #222;
+  margin: 0;
+
+  strong {
+    color: red;
+    font-weight: 600;
+  }
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 15px;
+  color: #7a7a7a;
+  margin-top: 4px;
+}
+
+/* Button */
+.button {
+  background: red;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}

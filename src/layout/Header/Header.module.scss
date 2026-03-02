@@ -1,0 +1,369 @@
+// app/layout/Header/Header.module.scss
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  height: 60px;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f2;
+  position: sticky;
+  top: 0;
+  margin-left: 248px;
+  z-index: 100;
+  transition: background 0.2s, border-color 0.2s;
+
+  &.dark {
+    background: #111318;
+    border-color: #1e2029;
+
+    .searchWrapper {
+      background: #1a1d26;
+      border-color: #252836;
+
+      &:focus-within {
+        border-color: #e11d48;
+        background: #1e2130;
+      }
+    }
+
+    .searchInput {
+      color: #e2e4eb;
+      &::placeholder { color: #4a4f66; }
+    }
+
+    .searchShortcut {
+      background: #252836;
+      color: #5a5f78;
+      border-color: #2e3245;
+    }
+
+    .divider { background: #1e2130; }
+
+    .langBtn {
+      color: #c8cad8;
+      border-color: #252836;
+      background: #1a1d26;
+      &:hover, &.langBtnOpen {
+        background: #252836;
+        border-color: #e11d48;
+      }
+    }
+
+    .langDropdown {
+      background: #161821;
+      border-color: #252836;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .langOption {
+      color: #9ea3bf;
+      &:hover { background: #1e2130; color: #e2e4eb; }
+      &.langOptionActive {
+        background: rgba(225,29,72,0.08);
+        color: #e11d48;
+      }
+    }
+
+    .langOptionLabel { color: #5a5f78; }
+    .langOptionActive .langOptionLabel { color: #e11d48; }
+
+    .themeBtn {
+      color: #6b7092;
+      &:hover {
+        background: #1a1d26;
+        color: #c8cad8;
+      }
+    }
+
+    .iconBtn {
+      color: #6b7092;
+      &:hover { background: #1a1d26; color: #c8cad8; }
+    }
+
+    .notifBadge { border-color: #111318; }
+
+    .avatarBtn:hover { opacity: 0.85; }
+  }
+}
+
+// ── Search ──────────────────────────────────────────────────────
+.searchWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f7f7f9;
+  border: 1px solid #ededf0;
+  border-radius: 50px;
+  padding: 0 12px;
+  width: 340px;
+  height: 38px;
+  transition: all 0.15s;
+
+  &:focus-within {
+    border-color: #e11d48;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.08);
+  }
+}
+
+.searchIcon {
+  display: flex;
+  align-items: center;
+  color: #b0b4c8;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  color: #1a1d2e;
+  font-family: inherit;
+  &::placeholder { color: #b0b4c8; }
+}
+
+.searchShortcut {
+  background: #ededf0;
+  border: 1px solid #e2e2e6;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 11px;
+  color: #9096b0;
+  font-family: inherit;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+// ── Actions row ─────────────────────────────────────────────────
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: #f0f0f4;
+  margin: 0 6px;
+}
+
+// ── Language Switcher ───────────────────────────────────────────
+.langWrapper {
+  position: relative;
+}
+
+.langBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #f7f7f9;
+  border: 1px solid #ededf0;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #3d4057;
+  padding: 5px 10px 5px 8px;
+  letter-spacing: 0.04em;
+  transition: all 0.15s;
+  font-family: inherit;
+
+  &:hover, &.langBtnOpen {
+    background: #fff;
+    border-color: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225,29,72,0.07);
+  }
+}
+
+.flagWrap {
+  display: flex;
+  align-items: center;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+.flagWrapSm {
+  display: flex;
+  align-items: center;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+.langCode {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.chevron {
+  color: #b0b4c8;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.langDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #ededf0;
+  border-radius: 12px;
+  padding: 5px;
+  min-width: 180px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0,0,0,0.06);
+  z-index: 200;
+  animation: dropIn 0.15s ease;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: background 0.12s;
+
+  &:hover {
+    background: #f7f7f9;
+  }
+
+  &.langOptionActive {
+    background: rgba(225,29,72,0.06);
+    .langOptionCode { color: #e11d48; }
+  }
+}
+
+.langOptionCode {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d4057;
+  letter-spacing: 0.06em;
+  width: 24px;
+}
+
+.langOptionLabel {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8c92b0;
+  text-align: left;
+}
+
+.checkIcon {
+  color: #e11d48;
+  flex-shrink: 0;
+}
+
+// ── Theme Toggle ────────────────────────────────────────────────
+.themeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9096b0;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: #f7f7f9;
+    color: #3d4057;
+  }
+}
+
+.themeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), color 0.2s;
+}
+
+.themeSunActive {
+  color: #f59e0b;
+  transform: rotate(0deg);
+}
+
+.themeMoonActive {
+  color: #818cf8;
+  transform: rotate(-20deg);
+}
+
+// ── Icon Button ─────────────────────────────────────────────────
+.iconBtn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9096b0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: #f7f7f9;
+    color: #3d4057;
+  }
+}
+
+
+
+
+// ── Avatar (round, initials only) ──────────────────────────────
+.avatarBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.15s, transform 0.15s;
+
+
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E30613, #dc1e24);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  border: 2px solid rgba(255,255,255,0.15);
+}

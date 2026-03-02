@@ -1,0 +1,140 @@
+.chart-card {
+    font-family: inherit;
+    background: #FFFFFF;
+    border-radius: 5px;
+    padding: 36px;
+    max-width: 100%;
+    margin-left: 250px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #E5E7EB;
+    margin-bottom: 20px;
+}
+
+
+
+.header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(227, 6, 19, 0.07);
+    border: 1px solid rgba(227, 6, 19, 0.16);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #E30613;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E30613;
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
+
+.chart-title {
+    color: #111827;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    color: #9CA3AF;
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 300;
+}
+
+.stats-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border: 1px solid #F3F4F6;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FAFAFA;
+}
+
+.stat-item {
+    flex: 1;
+    padding: 16px 20px;
+    border-right: 1px solid #F3F4F6;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #9CA3AF;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+}
+
+.stat-delta {
+    font-size: 11px;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.delta-up {
+    color: #16A34A;
+}
+
+.delta-neutral {
+    color: #9CA3AF;
+}
+
+.chart-wrap {
+    position: relative;
+}
+
+.legend-row {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
